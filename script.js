@@ -52,23 +52,32 @@ function startQuiz () {
   questionContainer.classList.remove("hidden");
   resultContainer.classList.add("hidden");
   showQuestion()
-}
 
-function showQuestion() {
+  function showQuestion() {
   nextBtn.classList.add("hidden");
   questionText.textContent = questions[currentQuestionIndex].question;
   choicesList.innerHTML = "";
 
-  questions[currentQuestionIndex].choice.forEach((option) => {
+  questions[currentQuestionIndex].choice.forEach((choice) => {
   const li = document.createElement("li");
-  li.textContent = option;
+  li.textContent = choice;
   li.addEventListener('click', () => selectAnswer(choice))
   choicesList.appendChild(li);
-});
+});}
 
-  function selectAnswer(choice) {
-    
-  }
+function selectAnswer(choice) {
+  const correctAnswer = questions[currentQuestionIndex].answer
+  if (choice === correctAnswer) {
+  score++
 }
+nextBtn.classList.remove("hidden")
+
+}
+
+}
+
+
+
+  
 
 });
