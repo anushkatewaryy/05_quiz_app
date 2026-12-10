@@ -47,12 +47,38 @@ let currentQuestionIndex = 0
 let score = 0
 
 startBtn.addEventListener('click', startQuiz)
+
+nextBtn.addEventListener('click', () => {
+  currentQuestionIndex++
+  if (currentQuestionIndex < questions.length) {
+    showQuestion()
+  }else{
+    showResult()
+  }
+})
+
+restartBtn.addEventListener('click' , () => {
+  currentQuestionIndex = 0
+  score = 0
+  resultContainer.classList.add("hidden")
+  choicesList.classList.remove("hidden")
+  startQuiz()
+})
+
+function showResult(){
+  questionContainer.classList.add("hidden")
+  resultContainer.classList.remove("hidden")
+  scoreDisplay.textContent = `${score} out of ${questions.length}`
+}
+
+
 function startQuiz () {
   startBtn.classList.add("hidden")
   questionContainer.classList.remove("hidden");
   resultContainer.classList.add("hidden");
   showQuestion()
 
+  }
   function showQuestion() {
   nextBtn.classList.add("hidden");
   questionText.textContent = questions[currentQuestionIndex].question;
@@ -63,7 +89,7 @@ function startQuiz () {
   li.textContent = choice;
   li.addEventListener('click', () => selectAnswer(choice))
   choicesList.appendChild(li);
-});}
+});
 
 function selectAnswer(choice) {
   const correctAnswer = questions[currentQuestionIndex].answer
